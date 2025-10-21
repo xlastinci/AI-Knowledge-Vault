@@ -7,8 +7,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { toast } from 'sonner';
 import axios from 'axios';
 import { API, AuthContext } from '@/App';
+import { useTranslation } from 'react-i18next';
+import LanguageSwitcher from '@/components/LanguageSwitcher';
 
 export default function LandingPage() {
+  const { t } = useTranslation();
   const [showAuth, setShowAuth] = useState(false);
   const [authTab, setAuthTab] = useState('login');
   const [loading, setLoading] = useState(false);
@@ -23,9 +26,9 @@ export default function LandingPage() {
     try {
       const response = await axios.post(`${API}/auth/login`, loginData);
       login(response.data.token, response.data.user);
-      toast.success('Welcome back!');
+      toast.success(t('welcomeBack'));
     } catch (error) {
-      toast.error(error.response?.data?.detail || 'Login failed');
+      toast.error(error.response?.data?.detail || t('loginFailed'));
     } finally {
       setLoading(false);
     }
@@ -37,9 +40,9 @@ export default function LandingPage() {
     try {
       const response = await axios.post(`${API}/auth/register`, registerData);
       login(response.data.token, response.data.user);
-      toast.success('Account created successfully!');
+      toast.success(t('accountCreated'));
     } catch (error) {
-      toast.error(error.response?.data?.detail || 'Registration failed');
+      toast.error(error.response?.data?.detail || t('registrationFailed'));
     } finally {
       setLoading(false);
     }
