@@ -162,6 +162,9 @@ export default function LandingPage() {
         <DialogContent data-testid="auth-dialog" className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="text-2xl font-bold text-center">Welcome</DialogTitle>
+            <DialogDescription className="text-center text-slate-600">
+              Login or create an account to get started
+            </DialogDescription>
           </DialogHeader>
           <Tabs value={authTab} onValueChange={setAuthTab}>
             <TabsList className="grid w-full grid-cols-2">
